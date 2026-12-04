@@ -46,17 +46,17 @@ The project demonstrates backend development fundamentals, including authenticat
 
 ## Tech Stack
 
-| Category | Technologies |
-|---|---|
-| Backend | Node.js, NestJS, TypeScript |
-| Database | PostgreSQL |
-| ORM | Prisma ORM |
-| Authentication | JWT, Passport, bcrypt |
-| Validation | class-validator, class-transformer |
-| Security | Helmet, NestJS Throttler |
-| API Documentation | Swagger / OpenAPI |
-| Testing | Jest, Supertest |
-| Containerization | Docker, Docker Compose |
+| Category          | Technologies                       |
+| ----------------- | ---------------------------------- |
+| Backend           | Node.js, NestJS, TypeScript        |
+| Database          | PostgreSQL                         |
+| ORM               | Prisma ORM                         |
+| Authentication    | JWT, Passport, bcrypt              |
+| Validation        | class-validator, class-transformer |
+| Security          | Helmet, NestJS Throttler           |
+| API Documentation | Swagger / OpenAPI                  |
+| Testing           | Jest, Supertest                    |
+| Containerization  | Docker, Docker Compose             |
 
 ## Database Design
 
@@ -86,7 +86,7 @@ Make sure the following tools are installed:
 Clone the repository:
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/afshinkarampour/task-management
 cd task-management
 ```
 
@@ -140,11 +140,11 @@ http://localhost:3000
 
 ## Environment Variables
 
-| Variable | Description |
-|---|---|
-| `PORT` | Application port (default: `3000`) |
-| `DATABASE_URL` | PostgreSQL connection string |
-| `JWT_SECRET` | Secret used to sign access tokens |
+| Variable             | Description                        |
+| -------------------- | ---------------------------------- |
+| `PORT`               | Application port (default: `3000`) |
+| `DATABASE_URL`       | PostgreSQL connection string       |
+| `JWT_SECRET`         | Secret used to sign access tokens  |
 | `JWT_REFRESH_SECRET` | Secret used to sign refresh tokens |
 
 Use strong, unique secrets in real deployments. Never commit `.env` files or production credentials.
@@ -226,21 +226,21 @@ The API uses JWT access tokens for authenticated requests. The refresh token is 
 
 ### Main Endpoints
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/auth/register` | Register a user |
-| POST | `/auth/login` | Authenticate a user |
-| POST | `/auth/refresh` | Refresh access token |
-| POST | `/auth/logout` | Revoke refresh session |
-| GET | `/users` | Retrieve users |
-| POST | `/users` | Create a user |
-| GET | `/users/admin` | Admin-only endpoint |
-| GET | `/tasks` | Retrieve tasks |
-| POST | `/tasks` | Create a task |
-| PATCH | `/tasks/:id` | Update a task |
-| DELETE | `/tasks/:id` | Delete a task |
-| GET | `/health/live` | Application liveness check |
-| GET | `/health/ready` | Application readiness check |
+| Method | Endpoint         | Description                 |
+| ------ | ---------------- | --------------------------- |
+| POST   | `/auth/register` | Register a user             |
+| POST   | `/auth/login`    | Authenticate a user         |
+| POST   | `/auth/refresh`  | Refresh access token        |
+| POST   | `/auth/logout`   | Revoke refresh session      |
+| GET    | `/users`         | Retrieve users              |
+| POST   | `/users`         | Create a user               |
+| GET    | `/users/admin`   | Admin-only endpoint         |
+| GET    | `/tasks`         | Retrieve tasks              |
+| POST   | `/tasks`         | Create a task               |
+| PATCH  | `/tasks/:id`     | Update a task               |
+| DELETE | `/tasks/:id`     | Delete a task               |
+| GET    | `/health/live`   | Application liveness check  |
+| GET    | `/health/ready`  | Application readiness check |
 
 Task endpoints require the `ADMIN` role. User management endpoints require authentication, with the admin endpoint restricted to administrators.
 
