@@ -54,6 +54,7 @@ jobs:
       - name: Create test environment file
         run: |
           echo "DATABASE_URL=postgresql://postgres:postgres@localhost:5432/task_manager_test?schema=public" > .env.test
+          echo "JWT_SECRET=ci-test-secret-for-jwt-signing" >> .env.test
 
       - name: Run database migrations
         run: npx prisma migrate deploy
