@@ -259,6 +259,7 @@ describe('TasksService Integration Tests', () => {
         });
 
         userId = user.id;
+        baseQuery.userId = user.id;
 
         // Create five tasks
         for (let i = 1; i <= 5; i++) {
@@ -337,6 +338,7 @@ describe('TasksService Integration Tests', () => {
         });
 
         userId = user.id;
+        baseQuery.userId = user.id;
 
         // Create five tasks
         for (let i = 1; i <= 5; i++) {
@@ -684,6 +686,7 @@ describe('TasksService Integration Tests', () => {
         });
 
         userId = user.id;
+        baseQuery.userId = user.id;
 
         // Create five tasks
         for (let i = 1; i <= 5; i++) {
@@ -777,6 +780,7 @@ describe('TasksService Integration Tests', () => {
         });
 
         userId = user.id;
+        baseQuery.userId = user.id;
 
         let title = '';
         // Create five tasks
