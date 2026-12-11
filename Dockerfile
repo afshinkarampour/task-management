@@ -11,6 +11,8 @@ RUN npm ci
 # Copy source code and project configuration
 COPY . .
 
+ENV DATABASE_URL="postgresql://postgres:postgres@localhost:5432/task_manager?schema=public"
+
 # Generate Prisma Client and compile NestJS
 RUN npm run build
 
