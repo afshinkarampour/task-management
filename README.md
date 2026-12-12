@@ -2,7 +2,7 @@
 
 A RESTful Task Management API built with **NestJS**, **TypeScript**, **PostgreSQL**, and **Prisma ORM**.
 
-The project demonstrates backend development fundamentals, including authentication, role-based access control, database relationships, input validation, refresh token rotation, API documentation, and automated testing.
+The project demonstrates practical backend development, including authentication, role-based access control, database relationships, input validation, refresh token rotation, API documentation, automated testing, containerization, and continuous integration.
 
 ## Features
 
@@ -46,17 +46,18 @@ The project demonstrates backend development fundamentals, including authenticat
 
 ## Tech Stack
 
-| Category          | Technologies                       |
-| ----------------- | ---------------------------------- |
-| Backend           | Node.js, NestJS, TypeScript        |
-| Database          | PostgreSQL                         |
-| ORM               | Prisma ORM                         |
-| Authentication    | JWT, Passport, bcrypt              |
-| Validation        | class-validator, class-transformer |
-| Security          | Helmet, NestJS Throttler           |
-| API Documentation | Swagger / OpenAPI                  |
-| Testing           | Jest, Supertest                    |
-| Containerization  | Docker, Docker Compose             |
+| Category          | Technologies                                          |
+| ----------------- | ----------------------------------------------------- |
+| Backend           | Node.js, NestJS, TypeScript                           |
+| Database          | PostgreSQL                                            |
+| ORM               | Prisma ORM                                            |
+| Authentication    | JWT, Passport, bcrypt                                 |
+| Validation        | class-validator, class-transformer                    |
+| Security          | Helmet, NestJS Throttler                              |
+| API Documentation | Swagger / OpenAPI                                     |
+| Testing           | Jest, Supertest                                       |
+| Containerization  | Docker, Docker Compose                                |
+| CI/CD             | GitHub Actions (CI), GitHub Container Registry (GHCR) |
 
 ## Database Design
 
@@ -86,7 +87,7 @@ Make sure the following tools are installed:
 Clone the repository:
 
 ```bash
-git clone https://github.com/afshinkarampour/task-management
+git clone https://github.com/afshinkarampour/task-management.git
 cd task-management
 ```
 
@@ -214,6 +215,49 @@ docker compose logs -f api
 
 **Note:** The API container runs with `NODE_ENV=production`. Secure refresh-token cookies require HTTPS in a real deployment. The provided local Docker setup does not configure HTTPS.
 
+## CI/CD with GitHub Actions
+
+The project uses GitHub Actions to automate continuous integration and Docker image publishing.
+
+The workflow is triggered by:
+
+- Pushes to the `main` branch
+- Pull requests targeting the `main` branch
+
+The CI pipeline performs the following steps:
+
+1. Checks out the repository.
+2. Sets up Node.js 24 and configures npm dependency caching.
+3. Installs dependencies using `npm ci`.
+4. Builds the application.
+5. Runs ESLint checks.
+6. Starts a PostgreSQL service container for testing.
+7. Applies database migrations.
+8. Runs unit and integration tests.
+9. Runs end-to-end (E2E) tests.
+10. Builds the Docker image using Docker Buildx.
+
+Docker image publishing is enabled only for pushes to `main`. Pull requests build the image without publishing it.
+
+On successful pushes to `main`, the Docker image is published to GitHub Container Registry (GHCR) with two tags:
+
+- `latest` — identifies the latest published image.
+- Commit SHA — identifies the image built from a specific commit.
+
+The published image can be pulled using:
+
+```bash
+docker pull ghcr.io/afshinkarampour/task-management:latest
+```
+
+To pull a specific commit version:
+
+```bash
+docker pull ghcr.io/afshinkarampour/task-management:<commit-sha>
+```
+
+The GitHub Actions workflow uses `GITHUB_TOKEN` with the required package permissions to authenticate and publish images to GHCR.
+
 ## API Documentation
 
 Swagger documentation is available at:
@@ -266,18 +310,20 @@ Run the build:
 npm run build
 ```
 
-Run ESLint:
+Run ESLint without automatically modifying files:
 
 ```bash
-npm run lint
+npm run lint:check
 ```
 
-The lint script uses ESLint with automatic fixes (`--fix`).
+The `npm run lint` script runs ESLint with automatic fixes (`--fix`).
 
 ## Project Structure
 
 ```text
 task-management/
+├── .github/
+│   └── workflows/
 ├── prisma/
 │   ├── migrations/
 │   └── schema.prisma
@@ -301,4 +347,6 @@ task-management/
 
 ## Project Status
 
-This project was developed as a backend engineering portfolio project to practice and demonstrate practical NestJS development, authentication, database integration, testing, and Docker-based containerization.
+This project was developed as a backend engineering portfolio project to practice and demonstrate practical NestJS development, authentication, database integration, automated testing, Docker-based containerization, and continuous integration with GitHub Actions.
+
+Docker images are automatically published to GitHub Container Registry after successful CI runs on pushes to `main`. Automatic deployment to a production server is not currently configured.
